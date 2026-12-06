@@ -1,0 +1,27 @@
+// words-3.js — Curated list of common English 3-letter words for WORDLOCK.
+export const WORDS3 = [
+  "ACE","ACT","ADD","AGE","AGO","AID","AIL","AIM","AIR","ALE","ALL","AND","ANT","ANY","APE","APP","APT","ARC","ARE","ARM","ART","ASH","ASK","ATE","AWE","AXE",
+  "BAD","BAG","BAN","BAR","BAT","BAY","BED","BEE","BEG","BET","BIB","BID","BIG","BIN","BIT","BOA","BOG","BOO","BOP","BOW","BOX","BOY","BUD","BUG","BUN","BUS","BUT","BUY","BYE",
+  "CAB","CAN","CAP","CAR","CAT","COB","COD","COG","COO","COP","COT","COW","COY","CRY","CUB","CUE","CUP","CUT",
+  "DAB","DAD","DAM","DAY","DEN","DEW","DID","DIE","DIG","DIM","DIP","DOC","DOG","DOT","DRY","DUB","DUE","DUG","DUO",
+  "EAR","EAT","EEL","EGG","ELF","ELK","ELM","END","ERA","EVE","EWE","EYE",
+  "FAD","FAN","FAR","FAT","FED","FEE","FEW","FIG","FIN","FIR","FIT","FIX","FLY","FOG","FOR","FOX","FRY","FUN","FUR",
+  "GAG","GAL","GAP","GAS","GEL","GEM","GET","GIG","GIN","GOT","GUM","GUN","GUT","GUY","GYM",
+  "HAD","HAM","HAS","HAT","HAY","HEN","HER","HEW","HEX","HEY","HID","HIM","HIP","HIS","HIT","HOB","HOG","HOP","HOT","HOW","HUB","HUE","HUG","HUM","HUT",
+  "ICE","ILL","INK","INN","ION","ITS","IVY",
+  "JAB","JAM","JAR","JAW","JAY","JET","JOB","JOG","JOT","JOY","JUG","JUT",
+  "KEG","KEN","KEY","KID","KIN","KIT",
+  "LAB","LAD","LAG","LAP","LAW","LAY","LED","LEG","LET","LID","LIE","LIP","LIT","LOG","LOT","LOW",
+  "MAD","MAN","MAP","MAR","MAT","MAY","MEN","MET","MIX","MOB","MOM","MOP","MOW","MUD","MUG",
+  "NAB","NAG","NAP","NET","NEW","NIL","NIP","NOD","NOR","NOT","NOW","NUT",
+  "OAK","OAR","OAT","ODD","OFF","OIL","OLD","ONE","OPT","ORB","ORE","OUR","OUT","OWE","OWL","OWN",
+  "PAD","PAL","PAN","PAR","PAT","PAW","PAY","PEA","PEG","PEN","PEP","PER","PET","PIE","PIG","PIN","PIT","PLY","POD","POP","POT","POW","PRY","PUB","PUN","PUP","PUT",
+  "RAG","RAM","RAN","RAP","RAT","RAW","RAY","RED","REF","RIB","RID","RIG","RIM","RIP","ROB","ROD","ROE","ROT","ROW","RUB","RUE","RUG","RUN","RUT",
+  "SAC","SAD","SAG","SAP","SAT","SAW","SAY","SEA","SEE","SET","SEW","SHE","SHY","SIN","SIP","SIR","SIS","SIT","SIX","SKI","SKY","SLY","SOB","SOD","SON","SOP","SOW","SOY","SPA","SPY","STY","SUB","SUE","SUM","SUN",
+  "TAB","TAD","TAG","TAN","TAP","TAR","TAX","TEA","TEN","THE","TIE","TIN","TIP","TOE","TON","TOO","TOP","TOT","TOW","TOY","TRY","TUB","TUG","TUN","TWO",
+  "URN","USE",
+  "VAN","VAT","VET","VIA","VIE","VOW",
+  "WAD","WAG","WAN","WAR","WAS","WAX","WAY","WEB","WED","WEE","WET","WHO","WHY","WIG","WIN","WIT","WOE","WOK","WON","WOO","WOW",
+  "YAK","YAM","YAP","YAW","YES","YET","YOU",
+  "ZAP","ZIP","ZOO"
+];
