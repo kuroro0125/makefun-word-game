@@ -14,8 +14,10 @@ import { drawTopBar } from './hud.js';
 import { rngFromSeed, seedFromString } from './rng.js';
 
 function setup(G, params) {
-  let def = params && params.stage ? params.stage : null;
-  let solution = null;
+  // The menu's Endless card passes a freshly generated pair as `generated`;
+  // honour it so every Endless run really is a new ladder.
+  let def = params && params.stage ? params.stage : (params && params.generated ? params.generated : null);
+  let solution = def && def.path ? def.path : null;
   if (!def) {
     const seed = (params && params.seed) || G.seed || 1;
     // Endless variety: length and lock count rotate with the seed instead of
@@ -52,6 +54,7 @@ function submit(G) {
   // HUD score visibly rewards efficient climbing instead of sitting at 0.
   G.session.score = scoreForStage(moves, L.par);
   sfx('pop'); spawnPop(G, 640, 300, attempt, PAL.good);
+  toast(G, `Good rung! ${attempt}`, 'good');
   if (attempt === L.goal) finish(G, true);
   else if (moves >= L.limit) finish(G, false);
 }
@@ -59,8 +62,11 @@ function useHint(G) {
   const L = G.ladder;
   if (G.session.hints <= 0 && (!G.save || G.save.hintTokens <= 0)) { toast(G, 'No hint tokens left', 'bad'); return; }
   if (G.save && G.save.hintTokens > 0) G.save.hintTokens--; else G.session.hints--;
-  const idx = L.history.length - 1;
-  const next = L.solution[Math.min(idx + 1, L.solution.length - 1)];
+  // Re-solve from the player's CURRENT word — they may have left the
+  // precomputed solution path, and the hint must be legal from where they
+  // actually stand. (Moves are reversible, so a path always exists.)
+  const sol = solveLadder(L.current, L.goal, L.locks);
+  const next = sol && sol.path.length > 1 ? sol.path[1] : null;
   if (next) {
     // A hint names the POSITION to change, never the letter — the player
     // still has to find the word themselves.
