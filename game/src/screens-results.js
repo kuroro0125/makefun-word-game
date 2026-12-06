@@ -3,8 +3,18 @@ import { PAL, FONTS } from './theme.js';
 import { shareText } from './share-grid.js';
 import { drawTopBar } from './hud.js';
 import { sfx } from './audio.js';
+import { toast } from './feedback.js';
 let playedWin = false;
 export function enter(G, params) { playedWin = false; }
+function copyResult(G) {
+  // The share grid is genuinely copyable: C key or a click on the panel.
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(shareText(G.lastResult || {}));
+      toast(G, 'Result copied — paste it anywhere!', 'good'); sfx('lock');
+    } else { toast(G, 'Clipboard unavailable in this browser', 'bad'); }
+  } catch (e) { toast(G, 'Clipboard unavailable in this browser', 'bad'); }
+}
 export function update(G, dt) {
   // No win jingle here: each mode's finish() already plays it — replaying it
   // on this screen double-fired the sound.
@@ -12,7 +22,11 @@ export function update(G, dt) {
   if (inp.pressed && inp.pressed.has('Enter')) { sfx('click'); G.screen = G.lastResult && G.lastResult.mode ? G.lastResult.mode : 'ladder'; if (G.enterScreen && G.lastResult) G.enterScreen(G.screen, G.lastResult.replayParams || {}); }
   else if (inp.pressed && (inp.pressed.has('m') || inp.pressed.has('M'))) { sfx('click'); G.screen = 'menu'; }
   else if (inp.pressed && (inp.pressed.has('r') || inp.pressed.has('R'))) { sfx('click'); G.screen = 'records'; }
-  for (const cl of (inp.clicks || [])) { if (cl.y > 690) { sfx('click'); G.screen = 'menu'; return; } }
+  else if (inp.pressed && (inp.pressed.has('c') || inp.pressed.has('C'))) { copyResult(G); }
+  for (const cl of (inp.clicks || [])) {
+    if (cl.x >= 700 && cl.x <= 1080 && cl.y >= 300 && cl.y <= 560) { copyResult(G); return; }
+    if (cl.y > 690) { sfx('click'); G.screen = 'menu'; return; }
+  }
 }
 export function draw(G, c) {
   const r = (G && G.lastResult) || { mode: 'ladder', title: 'Run complete', score: 0, stars: 0, won: false, lines: [], tiles: [] };
@@ -45,6 +59,6 @@ export function draw(G, c) {
     for (const e of events) { c.fillStyle = PAL.good; c.fillText('• ' + e, 240, ey); ey += 22; }
   }
   c.textAlign = 'center'; c.fillStyle = PAL.accent; c.font = `700 19px ${FONTS.hud}`;
-  c.fillText('ENTER play again    ·    M menu    ·    R records', 640, 716);
+  c.fillText('ENTER play again    ·    M menu    ·    R records    ·    C copy result', 640, 716);
   c.textAlign = 'left';
 }
