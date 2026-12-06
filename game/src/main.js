@@ -47,6 +47,10 @@ G.finishRun = (result) => {
     if (events) { G.resultEvents = events; result.events = events; }
     storeSave(G.save);
   } catch (e) { /* save is best-effort; never block results screen */ }
+  // Advance the session seed so the next generated run (Wordfall board,
+  // Rack, generated ladder) differs from the last — the date seed only
+  // guarantees everyone starts the day on the same first board.
+  G.seed = ((G.seed || 1) * 1103515245 + 12345) % 1000003;
   goTo('results', { result });
 };
 
