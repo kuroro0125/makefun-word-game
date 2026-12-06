@@ -16,6 +16,6 @@ export const STAGES = [
   { id: "L12", chapter: 3, name: "Small Talk", start: "HEAD", goal: "CHAT", locks: [2], par: 5 },
   { id: "L13", chapter: 4, name: "Polo Weather", start: "COLD", goal: "POLO", locks: [1, 2], par: 4 },
   { id: "L14", chapter: 4, name: "Hush Now", start: "FISH", goal: "HUSH", locks: [2, 3], par: 5 },
-  { id: "L15", chapter: 4, name: "Firm Grasp", start: "BRAVE", goal: "GRASP", locks: [1, 2], par: 7 },
+  { id: "L15", chapter: 4, name: "Tall Tales", start: "TALES", goal: "WATER", locks: [1, 3], par: 5 },
   { id: "L16", chapter: 4, name: "Setting the Pace", start: "WATER", goal: "PACES", locks: [1, 3], par: 4 },
 ];
