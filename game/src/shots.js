@@ -24,7 +24,7 @@ export function applyShot(G, params) {
     // A lived-in cover: the meta line shows real progression, not zeroes.
     if (G.save) {
       G.save.totalScore = 1240;
-      G.save.bestByMode = { ladder: 460 };
+      G.save.bestByMode = { ladder: 480 };
       if (!G.save.daily) G.save.daily = { lastDate: '', streak: 0, history: {} };
       G.save.daily.streak = 2;
     }
@@ -43,34 +43,35 @@ export function applyShot(G, params) {
       L.attempt = 'BAD';
       L.selected = 2;
     }
-    // One rung submitted (CAT -> BAT), the second typed (BAD). 500 is exactly
-    // what the live par-preview shows after 1 move at par 3.
-    G.session.score = 500; G.session.streak = 3; G.session.hints = 2;
+    // One rung submitted (CAT -> BAT), the second typed (BAD). 560 is exactly
+    // what the live preview shows after 1 move at par 3 (scoreForStage), and
+    // the toast is the game's own submit toast, word for word.
+    G.session.score = 560; G.session.streak = 3; G.session.hints = 2;
     G.modeProgress = { cur: 1, max: L ? L.limit : 9, label: 'Moves' };
-    G.toasts = [{ msg: 'Good rung! BAT +80', kind: 'good', life: 999, max: 999 }];
+    G.toasts = [{ msg: 'Good rung! BAT', kind: 'good', life: 999, max: 999 }];
   } else if (name === 'wordfall') {
-    // Real board W4 (5x5 "Steady Shower"), six words banked. Scores follow
-    // the real formula: base by length + capped combo bonus, combo rising.
+    // Real board W4 (5x5 "Steady Shower"), six words banked. Every score is
+    // wordScore(len, combo) with the combo rising 1..6: 10, 26, 60, 70, 44, 90.
     const board = BOARDS.find(b => b.id === 'W4') || BOARDS[3];
     go('wordfall', { board });
     const W = G.wordfall;
     if (W) {
       W.found = [
         { word: 'TEA', score: 10 },
-        { word: 'GATE', score: 30 },
+        { word: 'GATE', score: 26 },
         { word: 'GRAPE', score: 60 },
         { word: 'WATER', score: 70 },
-        { word: 'TABLE', score: 60 },
-        { word: 'APPLE', score: 80 },
+        { word: 'TABLE', score: 44 },
+        { word: 'APPLE', score: 90 },
       ];
-      W.score = 310;
+      W.score = 300;
       W.combo = 6;
       W.timer.left = 41;
       W.typed = 'TAB';
     }
-    G.session.score = 310; G.session.streak = 6;
-    G.modeProgress = { cur: 310, max: board.targetScore, label: `Target ${board.targetScore}` };
-    G.toasts = [{ msg: 'APPLE +80', kind: 'good', life: 999, max: 999 }];
+    G.session.score = 300; G.session.streak = 6;
+    G.modeProgress = { cur: 300, max: board.targetScore, label: `Target ${board.targetScore}` };
+    G.toasts = [{ msg: 'APPLE +90', kind: 'good', life: 999, max: 999 }];
   } else if (name === 'rack') {
     // Real tier R1; bank four real solutions from the generated rack itself.
     const tier = RACK_TIERS[0];
@@ -90,10 +91,11 @@ export function applyShot(G, params) {
     }
   } else if (name === 'results') {
     // The completion of the L05 run from the ladder scene, in the exact
-    // line format the real finish path produces (score 420 = par clear).
-    G.session.score = 420; G.session.streak = 3;
+    // line format the real finish path produces (score 480 = par clear at
+    // par 3 under scoreForStage).
+    G.session.score = 480; G.session.streak = 3;
     G.lastResult = {
-      mode: 'ladder', stageId: 'L05', title: 'Ladder cleared — CAT → DAD', score: 420, stars: 3, won: true,
+      mode: 'ladder', stageId: 'L05', title: 'Ladder cleared — CAT → DAD', score: 480, stars: 3, won: true,
       wordsFound: 4, longestWord: 'DAD',
       lines: ['CAT → DAD in 3 move(s), par 3', 'Path: CAT → BAT → BAD → DAD', 'You win — the goal word is yours!'],
       tiles: [
@@ -102,7 +104,7 @@ export function applyShot(G, params) {
         ['miss', 'good', 'good'],
         ['good', 'good', 'good'],
       ],
-      events: ['New best in ladder: 420', '+420 total score', '3 stars on L05', '+3 hint keys'],
+      events: ['New best in ladder: 480', '+480 total score', '3 stars on L05', '+3 hint keys'],
     };
     go('results', {});
   }
