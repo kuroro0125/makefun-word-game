@@ -3,10 +3,10 @@ export function attachInput(G, canvas) {
   window.addEventListener('keydown', (e) => {
     const k = e.key;
     if ([' ', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Tab', 'Backspace'].includes(k)) e.preventDefault();
-    if (k.length === 1) G.input.typed.push(k);
+    // Single characters go to BOTH queues: `typed` feeds text entry, and
+    // `pressed` lets screens poll one-key shortcuts (H, M, R, C, Space).
+    if (k.length === 1) { G.input.typed.push(k); G.input.pressed.add(k); }
     else G.input.pressed.add(k);
-    // also record single chars as pressed for convenience
-    if (k === 'Enter' || k === 'Backspace' || k === 'Escape') { /* already in pressed */ }
   });
   function toGame(e) {
     const r = canvas.getBoundingClientRect();
