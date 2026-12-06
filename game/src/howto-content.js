@@ -32,7 +32,7 @@ export const HOWTO = {
       lines: [
         "Type letters, Enter to play a word",
         "Click a tile, then type to change just that letter",
-        "The HINT button spends a hint key — it names the letter to change",
+        "The HINT button spends a hint key — it points at which letter to change",
         "Backspace undoes a rung · Esc goes back",
       ],
     },
