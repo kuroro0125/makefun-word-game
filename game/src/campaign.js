@@ -3,7 +3,8 @@ import { STAGES } from './ladder-stages.js';
 import { CHAPTERS } from './chapters.js';
 export function totalStars(profile) {
   if (!profile || !profile.stars) return 0;
-  return Object.values(profile.stars).reduce((a, b) => a + (Number(b) || 0), 0);
+  // Only real ladder-stage ids count toward chapter gates.
+  return STAGES.reduce((a, s) => a + (Number(profile.stars[s.id]) || 0), 0);
 }
 export function chapterUnlocked(profile, chapter) {
   if (!chapter) return false;
