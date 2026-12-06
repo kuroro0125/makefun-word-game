@@ -1,6 +1,6 @@
 # WORDLOCK — the locked-letter ladder
 
-**Scope inventory:** 16 campaign stages in 4 chapters · 9 wordfall boards · 3 rack tiers · a daily challenge · a 2,091-word curated dictionary (3–8 letters) · 50+ source modules.
+**Scope inventory:** 16 campaign stages in 4 chapters · 9 wordfall boards · 3 rack tiers · a daily challenge · a 2,191-word curated dictionary (3–8 letters) · 50+ source modules.
 
 [![make.fun](https://make.fun/badge/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01.svg)](https://make.fun/c/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01)
 [![rank](https://make.fun/badge/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01/kuroro0125/makefun-word-game/rank.svg)](https://make.fun/c/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01)
@@ -16,7 +16,7 @@ WORDLOCK is a browser word game built around one twist: **change one letter at a
 - **Wordfall:** hunt words in a letter grid. Banked letters fall away and fresh letters drop in, so the board keeps changing under your fingers. Longer words score more; combos build as you chain finds.
 - **Rack Rush:** a rack of letters and a ticking clock. Unscramble as many real words as you can before time runs out, across three tiers of increasing size and pressure.
 - **Daily Lock:** one fresh ladder every day, seeded by the date. Finish it to grow your streak.
-- **Hint keys:** spend a key to reveal help mid-run. Earn keys from the stars you win.
+- **Hint keys (Ladder):** spend a key mid-climb and the game points at which letter to change next — re-solved from the rung you are standing on. Earn keys from the stars you win.
 
 Progress, best scores per mode, words found, your longest word, hint keys, and your daily streak all persist between visits.
 
