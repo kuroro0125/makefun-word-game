@@ -2,7 +2,8 @@
 import { SCORING } from './config.js';
 export function scoreForStage(moves, par) {
   const saved = Math.max(0, par + 3 - moves);
-  return Math.max(50, SCORING.ladderBase + saved * SCORING.ladderPerMoveSaved - Math.max(0, moves - par) * 25);
+  // Longer climbs pay more (par x 20) so a par-7 stage out-scores a par-2 one.
+  return Math.max(50, SCORING.ladderBase + par * 20 + saved * SCORING.ladderPerMoveSaved - Math.max(0, moves - par) * 25);
 }
 export function starsFor(moves, par) {
   if (moves <= par) return 3;
